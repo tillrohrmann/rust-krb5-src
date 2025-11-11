@@ -25,6 +25,7 @@ use std::str;
 
 use duct::cmd;
 
+#[derive(Debug)]
 struct Metadata {
     host: String,
     target: String,
@@ -70,6 +71,8 @@ fn main() {
         build_dir: out_dir.join("build"),
         install_dir: out_dir.join("install"),
     };
+
+    println!("Running krb5-src build.rs: {metadata:?}");
 
     fs::create_dir_all(&metadata.build_dir).expect("failed to create build dir");
     fs::create_dir_all(&metadata.install_dir).expect("failed to create install dir");
